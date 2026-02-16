@@ -274,7 +274,7 @@ This software is provided 'as-is', without any express or implied warranty. Use 
 
 Amanda S. Barnard, "BenchMake: Turn any Scientific Data Set into a Reproducible Benchmark" arXiv preprint arXiv:2506.23419, 2025.
 
-```python
+```bibtex
 @article{Barnard2025BenchMake,
   title={BenchMake: turn any scientific data set into a reproducible benchmark},
   author={Amanda S. Barnard},
@@ -286,11 +286,11 @@ Amanda S. Barnard, "BenchMake: Turn any Scientific Data Set into a Reproducible 
 }
 ```
 
-```python
+```bibtex
 @software{barnard_2026_18653595,
   author={Barnard, Amanda},
   title={BenchMake},
-  year=2026,
+  year={2026},
   publisher={Zenodo},
   version={1.1.2},
   doi={10.5281/zenodo.18653595}
