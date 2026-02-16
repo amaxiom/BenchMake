@@ -285,5 +285,16 @@ Amanda S. Barnard, "BenchMake: Turn any Scientific Data Set into a Reproducible 
 }
 ```
 
+```python
+@software{barnard_2026_18653595,
+  author={Barnard, Amanda},
+  title={BenchMake},
+  year=2026,
+  publisher={Zenodo},
+  version={1.1.2},
+  doi={10.5281/zenodo.18653595}
+}
+```
+
 
 Happy BenchMaking! 
