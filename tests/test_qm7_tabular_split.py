@@ -1,3 +1,5 @@
+import math
+
 import pytest
 import numpy as np
 import pandas as pd
@@ -39,7 +41,7 @@ def test_benchmake_qm7_tabular_25pct_reproducible():
     mat = loadmat(DATA_PATH)
 
     # According to the QM7 documentation, X is (7165, 23, 23) Coulomb matrices
-    # and T is the corresponding atomization energies.  :contentReference[oaicite:3]{index=3}
+    # and T is the corresponding atomization energies.
     X = mat["X"]  # shape (n_samples, 23, 23)
     T = mat["T"]  # shape (n_samples, 1) or (1, n_samples) depending on version
 
@@ -87,6 +89,6 @@ def test_benchmake_qm7_tabular_25pct_reproducible():
     # Every sample appears in exactly one of train or test
     assert len(train_idx_1) + len(test_idx_1) == n_samples
 
-    # Test size is exactly 25% (with standard rounding)
-    expected_test_size = int(round(test_size * n_samples))
+    # The test set size is ceil(n_samples * test_size), as documented
+    expected_test_size = math.ceil(test_size * n_samples)
     assert len(test_idx_1) == expected_test_size

@@ -1,11 +1,40 @@
 cff-version: 1.2.0
 message: "If you use BenchMake, please cite the associated paper."
-title: "BenchMake: turn any scientific data set into a reproducible benchmark"
+type: software
+title: "BenchMake"
+abstract: "Deterministic, NMF-based archetypal train/test splits for scientific data sets."
 authors:
   - family-names: Barnard
-    given-names: Amanda
+    given-names: Amanda S
     orcid: "https://orcid.org/0000-0002-4784-2382"
-version: "1.1.2"
-doi: "10.1088/2632-2153/adf810"
-date-released: 2025
+version: "1.1.3"
+date-released: "2026-12-03"
+doi: "10.5281/zenodo.18653594"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.18653594"
+    description: "Concept DOI for all versions"
+  - type: doi
+    value: "10.5281/zenodo.18653595"
+    description: "Version DOI for 1.1.2"
+license: MIT
+repository-code: "https://github.com/amaxiom/BenchMake"
 url: "https://github.com/amaxiom/BenchMake"
+keywords:
+  - machine learning
+  - benchmarking
+  - train-test split
+  - reproducibility
+  - archetypal analysis
+preferred-citation:
+  type: article
+  title: "BenchMake: Turn Any Scientific Data Set into a Reproducible Benchmark"
+  authors:
+    - family-names: Barnard
+      given-names: Amanda S
+      orcid: "https://orcid.org/0000-0002-4784-2382"
+  journal: "Machine Learning: Science and Technology"
+  volume: 6
+  start: "030502"
+  year: 2025
+  doi: "10.1088/2632-2153/adf810"

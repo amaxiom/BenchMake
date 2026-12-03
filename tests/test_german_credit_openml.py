@@ -1,3 +1,5 @@
+import math
+
 import pytest
 import pandas as pd
 
@@ -63,6 +65,6 @@ def test_benchmake_german_credit_tabular_reproducible():
     # Coverage: every sample is in exactly one of train or test
     assert len(train_idx_1) + len(test_idx_1) == n_samples
 
-    # Test size matches requested fraction (with standard rounding)
-    expected_test_size = int(round(test_size * n_samples))
+    # The test set size is ceil(n_samples * test_size), as documented
+    expected_test_size = math.ceil(test_size * n_samples)
     assert len(test_idx_1) == expected_test_size
