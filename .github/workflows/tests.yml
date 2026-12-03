@@ -3,9 +3,36 @@ name: benchmake-tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  test:
+  unit:
+    name: Unit tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest
+
+      - name: Run pytest
+        run: python -m pytest -vv
+
+  oldest-dependencies:
+    name: Unit tests (oldest supported dependencies)
     runs-on: ubuntu-latest
 
     steps:
@@ -15,12 +42,35 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.9"
+
+      - name: Install the dependency floors from pyproject.toml
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy==1.24.4" "pandas==1.5.3" "scikit-learn==1.2.2" "joblib==1.2.0" pytest
+          python -m pip install -e .
+
+      - name: Run pytest
+        run: python -m pytest -vv
+
+  integration:
+    name: Integration tests (downloads data)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
 
       - name: Install package and test dependencies
         run: |
-          pip install -e .
-          pip install pytest openml pandas
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest openml scipy
 
-      - name: Run pytest
-        run: pytest -vv
+      - name: Run integration tests
+        run: python -m pytest -vv -m integration
