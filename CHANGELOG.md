@@ -50,6 +50,7 @@ Row selection is unchanged from 1.1.2 for valid inputs. The one exception is tha
 - K7: Integration tests are now separate and run on demand. CI tests Python 3.9, Python 3.13 and the oldest supported dependencies.
 - K8: Updated the source file header.
 - K9: Text files now use LF line endings.
+- K10: The unit tests now cover every line and branch of the package on a machine without a GPU. The GPU code is tested with a NumPy-backed stand-in for CuPy, and must give exactly the CPU results.
 
 ### Known issues
 

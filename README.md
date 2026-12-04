@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PyPI version](https://badge.fury.io/py/benchmake.svg)](https://pypi.org/project/benchmake/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18653594.svg)](https://doi.org/10.5281/zenodo.18653594)
-[![Coverage](https://img.shields.io/badge/coverage-82%25-22a884.svg)](https://github.com/amaxiom/BenchMake/tree/main/tests)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-22a884.svg)](https://github.com/amaxiom/BenchMake/tree/main/tests)
 
 BenchMake is a Python package that partitions a data set into train/test splits using **archetypal analysis**. It runs a fixed-seed, multiplicative-update NMF with one component per test row, computes the distance from each scaled row to each NMF component, and assigns each component its nearest unused row. Those rows become the test set (or optionally just the test **indices**). BenchMake supports **GPU acceleration** via **CuPy** (if available), or automatically falls back to CPU-based NumPy. 
 
