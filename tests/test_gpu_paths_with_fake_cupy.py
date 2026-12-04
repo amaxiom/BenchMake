@@ -4,7 +4,7 @@ The stand-in implements only what BenchMake calls. Arrays it creates are NumPy
 arrays with a .get() method, as CuPy arrays have. With the same random draws,
 the GPU NMF and distance code must give exactly the CPU results, because both
 paths implement the same steps. Tests with a real GPU are in
-test_device_selection.py and are skipped without one.
+test_device_selection.py and are skipped without one.  
 """
 
 import importlib.util

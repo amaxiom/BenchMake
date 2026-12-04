@@ -3,7 +3,7 @@
 Containers: a DataFrame or a 1-D array must give the same split as the plain
 NumPy array it holds. Input checks: malformed X or y raises a clear error.
 Guards: the internal helpers refuse types and states that partition never
-passes them, so a later change that does pass one fails loudly.
+passes them, so a later change that does pass one fails loudly. 
 """
 
 import sys

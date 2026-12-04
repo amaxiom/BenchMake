@@ -1,6 +1,6 @@
-# Changelog
+# Changelog 
 
-## 1.1.3 (2026-12-03)
+## 1.1.3 (2026-12-05)
 
 Row selection is unchanged from 1.1.2 for valid inputs. The one exception is that a different copy of an exact duplicate row can be used, because ties are now sorted stably. For sequential data, strings with the same character counts count as duplicates.
 
